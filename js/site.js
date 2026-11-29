@@ -97,5 +97,11 @@
     update();
   }
 
+  /* מבצע עם תאריך סיום: אחרי היום האחרון הוא נעלם לבד, גם בלי בנייה מחדש */
+  const now = new Date();
+  $$("[data-until]").forEach((el) => {
+    if (now > new Date(el.dataset.until + "T23:59:59")) el.hidden = true;
+  });
+
   $$("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 })();
