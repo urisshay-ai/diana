@@ -1,0 +1,101 @@
+(function () {
+  "use strict";
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  /* תפריט מובייל: פאנל כמעט במסך מלא */
+  const toggle = document.querySelector(".menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  if (toggle && menu) {
+    const set = (open) => {
+      menu.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "סגירת תפריט" : "פתיחת תפריט");
+      if (open) { const first = menu.querySelector("a, button"); if (first) first.focus(); }
+    };
+    toggle.addEventListener("click", () => set(menu.hidden));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) { set(false); toggle.focus(); }
+    });
+    window.addEventListener("resize", () => { if (window.innerWidth >= 1120 && !menu.hidden) set(false); });
+    $$(".mm-sub-toggle", menu).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sub = document.getElementById(btn.getAttribute("aria-controls"));
+        const open = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", String(open));
+        if (sub) sub.hidden = !open;
+      });
+    });
+  }
+
+  /* פוטר: במובייל הקבוצות סגורות (אקורדיון), בדסקטופ פתוחות */
+  const accs = $$(".footer-acc");
+  if (accs.length) {
+    const mq = window.matchMedia("(min-width: 900px)");
+    const sync = () => accs.forEach((d) => { d.open = mq.matches; });
+    sync();
+    if (mq.addEventListener) mq.addEventListener("change", sync);
+  }
+
+  /* קו עדין מתחת לכותרת אחרי גלילה */
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* הופעה בגלילה: בדיקת מיקום פשוטה, בלי תלות ב-IntersectionObserver */
+  let pending = $$(".reveal");
+  const reveal = () => {
+    const limit = window.innerHeight * 0.96;
+    pending = pending.filter((el) => {
+      if (el.getBoundingClientRect().top < limit) { el.classList.add("is-in"); return false; }
+      return true;
+    });
+    if (!pending.length) { window.removeEventListener("scroll", onReveal); window.removeEventListener("resize", onReveal); }
+  };
+  const onReveal = () => reveal();
+  window.addEventListener("scroll", onReveal, { passive: true });
+  window.addEventListener("resize", onReveal, { passive: true });
+  reveal();
+  window.addEventListener("load", reveal);
+
+  /* סינון במגזין */
+  const filters = $$(".filter");
+  if (filters.length) {
+    filters.forEach((btn) => btn.addEventListener("click", () => {
+      const cat = btn.dataset.filter;
+      filters.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      $$("[data-cat]").forEach((card) => { card.hidden = cat !== "all" && card.dataset.cat !== cat; });
+    }));
+  }
+
+  /* נושא פנייה מתוך הקישור, למשל ‎/contact/?subject=lymphatic */
+  const subject = new URLSearchParams(location.search).get("subject");
+  const select = document.querySelector("select[name='interest']");
+  if (subject && select) {
+    const opt = Array.from(select.options).find((o) => (o.dataset.key || "").split(" ").includes(subject));
+    if (opt) select.value = opt.value;
+  }
+
+  /* כפתור קבוע קטן במובייל: מופיע אחרי גלילה, נעלם ליד הפוטר */
+  const sticky = document.querySelector("[data-sticky]");
+  const footer = document.querySelector(".site-footer");
+  if (sticky) {
+    const link = sticky.querySelector("a");
+    const update = () => {
+      const atFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
+      const show = window.scrollY > window.innerHeight * 0.6 && !atFooter;
+      sticky.classList.toggle("is-visible", show);
+      sticky.setAttribute("aria-hidden", String(!show));
+      if (link) link.tabIndex = show ? 0 : -1;
+    };
+    window.addEventListener("resize", update, { passive: true });
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  $$("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+})();
