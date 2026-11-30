@@ -103,5 +103,23 @@
     if (now > new Date(el.dataset.until + "T23:59:59")) el.hidden = true;
   });
 
+  /* מאמר: פס התקדמות קריאה + העתקת קישור */
+  const bar = document.querySelector("[data-progress]");
+  const art = document.querySelector("[data-article]");
+  if (bar && art) {
+    const upd = () => {
+      const r = art.getBoundingClientRect();
+      const total = r.height - window.innerHeight * 0.6;
+      const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      bar.style.width = (p * 100).toFixed(1) + "%";
+    };
+    window.addEventListener("scroll", upd, { passive: true });
+    upd();
+  }
+  $$("[data-copy]").forEach((b) => b.addEventListener("click", () => {
+    const t = b.textContent;
+    const done = () => { b.textContent = "הקישור הועתק"; setTimeout(() => { b.textContent = t; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, done); else done();
+  }));
   $$("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 })();
