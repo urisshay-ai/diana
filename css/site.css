@@ -964,3 +964,6 @@ h2 { letter-spacing: -0.005em; }
 .book-box__k, .author-box__k { font-size: 0.8rem !important; color: var(--gold-text) !important; font-weight: 700; margin: 0 0 0.2rem !important; }
 @media (min-width: 640px) { .book-box, .author-box { grid-template-columns: 120px 1fr; padding: 26px 30px; } .author-box img { width: 110px; height: 110px; } }
 .related-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+
+/* 2026-12-21 הארכת מבצע */
+.promo-note { display: inline-block; margin: 0.4rem 0 1rem; padding: 6px 16px; border-radius: 999px; background: var(--gold-soft); color: var(--ink); font-weight: 700; font-size: 0.98rem; }
