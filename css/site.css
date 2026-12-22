@@ -968,7 +968,7 @@ h2 { letter-spacing: -0.005em; }
 /* 2026-12-21 הארכת מבצע */
 .promo-note { display: inline-block; margin: 0.4rem 0 1rem; padding: 6px 16px; border-radius: 999px; background: var(--gold-soft); color: var(--ink); font-weight: 700; font-size: 0.98rem; }
 
-/* ---------- סדרת הסלון ברעננה (/raanana/) ---------- */
+/* ---------- ערב ההשראה ברעננה (/raanana/) ---------- */
 .ln-min .brand { align-items: center; margin-inline: auto; flex-direction: row; gap: 10px; }
 .ln-btn { font-size: 1.12rem; padding: 1.05em 2em; min-height: 56px; white-space: normal; text-align: center; }
 .ln-hero { padding: 22px 0 0; }
@@ -1047,7 +1047,7 @@ h2 { letter-spacing: -0.005em; }
   .q-hero__in { margin-top: 0; padding-block: 56px; }
   .q-hero__text { width: 47%; }
   .q-hero h1 { font-size: clamp(4.2rem, 7.4vw, 6.9rem); }
-  .q-facts { grid-template-columns: auto auto 1fr; gap: 34px; }
+  .q-facts { grid-template-columns: auto 1fr 10.5rem; gap: 28px; }
   .q-facts div { display: block; }
 }
 .q-who { display: grid; gap: 1.6rem; }
@@ -1065,11 +1065,12 @@ h2 { letter-spacing: -0.005em; }
 .q-mission cite { display: block; margin-top: 1.2rem; font: 500 1rem/1.5 var(--sans); color: #D9CFC2; }
 .q-prog { margin-top: clamp(1.6rem, 4vw, 3rem); border-top: 1px solid var(--line-strong); }
 .q-prog li { display: grid; gap: 0.5rem; padding: 1.9rem 0; border-bottom: 1px solid var(--line-strong); }
-.q-prog__n { color: var(--gold-text); font-weight: 700; font-size: 1.12rem; margin: 0; }
+.q-prog { list-style: none; padding: 0; }
+.q-next { margin: 1.8rem 0 0; max-width: 46rem; font-size: 1.12rem; line-height: 1.7; }
 .q-prog h3 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 700; line-height: 1.18; margin: 0 0 0.6rem; }
 .q-prog div p { margin: 0 0 0.3rem; font-size: 1.12rem; }
 .q-prog .q-take { font-weight: 600; color: var(--ink); }
-@media (min-width: 900px) { .q-prog li { grid-template-columns: 220px 1fr; padding: 2.4rem 0; } .q-prog__n { padding-top: 0.6rem; } }
+@media (min-width: 900px) { .q-prog li { padding: 2.4rem 0; } }
 .q-mid { margin: 2.4rem 0 0; }
 .q-book { background: #1B1430; color: #EFE7DC; }
 .q-book__in { display: grid; gap: 34px; padding-block: clamp(3.2rem, 7vw, 5.5rem); }

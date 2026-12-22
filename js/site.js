@@ -153,7 +153,7 @@
         btn.hidden = true;
         box.scrollIntoView({ block: "center" });
       };
-      /* סדרת רעננה: ההרשמה נשלחת ישר לווטסאפ של דיאנה, באותה לחיצה */
+      /* ערב רעננה: ההרשמה נשלחת ישר לווטסאפ של דיאנה, באותה לחיצה */
       if (form.getAttribute("name") === "raanana") {
         const viaWhatsapp = () => showBox("ההרשמה עוד לא נשלחה", "לחצי כאן, ובווטסאפ שנפתח לחצי על שליחה. רק אז היא תגיע לדיאנה, והיא תחזיר לך את הכתובת.");
         if (!form.dataset.endpoint) {
@@ -233,7 +233,7 @@
       bar.className = "back-bar";
       bar.setAttribute("role", "region");
       bar.setAttribute("aria-label", "חזרה להרשמה");
-      bar.innerHTML = "<p>שלושה ערבים ברעננה עם דיאנה</p><a href='/raanana/#register'>שמרי לי מקום</a><button type='button' aria-label='סגירה'>×</button>";
+      bar.innerHTML = "<p>ערב השראה ברעננה עם דיאנה</p><a href='/raanana/#register'>שמרי לי מקום</a><button type='button' aria-label='סגירה'>×</button>";
       bar.querySelector("button").addEventListener("click", () => {
         sessionStorage.removeItem(KEY);
         bar.remove();
