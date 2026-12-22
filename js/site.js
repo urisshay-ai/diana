@@ -85,8 +85,10 @@
   const footer = document.querySelector(".site-footer");
   if (sticky) {
     const link = sticky.querySelector("a");
+    const goal = link && (link.getAttribute("href") || "").startsWith("#") ? document.querySelector(link.getAttribute("href")) : null;
     const update = () => {
-      const atFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
+      // נעלם ליד הפוטר, וגם כשהטופס שאליו הכפתור מוביל כבר על המסך
+      const atFooter = (footer ? footer.getBoundingClientRect().top < window.innerHeight : false) || (goal ? goal.getBoundingClientRect().top < window.innerHeight * 0.75 : false);
       const show = window.scrollY > window.innerHeight * 0.6 && !atFooter;
       sticky.classList.toggle("is-visible", show);
       sticky.setAttribute("aria-hidden", String(!show));
