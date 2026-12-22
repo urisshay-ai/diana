@@ -222,4 +222,25 @@
     });
     if (document.readyState === "complete") start(); else window.addEventListener("load", start);
   });
+
+  /* מי שהגיעה מעמוד הסדנה ויצאה להכיר את דיאנה: סרגל קטן שמחזיר אותה להרשמה (רק באותו ביקור) */
+  try {
+    const KEY = "raanana", path = location.pathname;
+    if (path === "/raanana/") sessionStorage.setItem(KEY, "1");
+    else if (path === "/raanana/thanks/") sessionStorage.removeItem(KEY);
+    else if (sessionStorage.getItem(KEY)) {
+      const bar = document.createElement("div");
+      bar.className = "back-bar";
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "חזרה להרשמה");
+      bar.innerHTML = "<p>שלושה ערבים ברעננה עם דיאנה</p><a href='/raanana/#register'>שמרי לי מקום</a><button type='button' aria-label='סגירה'>×</button>";
+      bar.querySelector("button").addEventListener("click", () => {
+        sessionStorage.removeItem(KEY);
+        bar.remove();
+        document.body.classList.remove("has-back-bar");
+      });
+      document.body.append(bar);
+      document.body.classList.add("has-back-bar");
+    }
+  } catch (e) { /* אחסון חסום: פשוט בלי הסרגל */ }
 })();

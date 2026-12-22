@@ -1116,6 +1116,20 @@ h2 { letter-spacing: -0.005em; }
 .hero__rot > img + img.is-on { opacity: 1; }
 .hero__rot .q-pause { top: auto; bottom: 14px; }
 
+/* היכרות עם דיאנה, וחזרה להרשמה */
+.q-meet { display: inline-block; margin-inline-start: 1.4rem; padding: .7rem 0; color: #EBD3A6; text-decoration: underline; text-underline-offset: .3em; }
+.q-meet:hover { color: #FFFBF4; }
+.q-links { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.6rem; }
+.q-links a:not(.btn) { padding: .7rem 0; color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 599px) { .q-meet { display: block; margin: .6rem 0 0; text-align: center; } .q-links .btn { width: 100%; } }
+.back-bar { position: fixed; inset: auto 0 0; z-index: 95; display: flex; align-items: center; justify-content: center; gap: .9rem; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); background: #0C0A18; color: #FFFBF4; box-shadow: 0 -6px 24px rgba(0,0,0,.25); }
+.back-bar p { margin: 0; color: inherit; font-size: 1rem; line-height: 1.35; }
+.back-bar a { flex: none; padding: .65rem 1.3rem; border-radius: 999px; background: #EBD3A6; color: #1A1420; font-weight: 700; text-decoration: none; }
+.back-bar button { flex: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.has-back-bar { padding-bottom: 84px; }
+.has-back-bar .sticky-cta { display: none; }
+.has-back-bar .wa { bottom: 96px !important; }
+
 /* הבמה */
 .q-stage__text .btn { white-space: nowrap; }
 .q-stage { position: relative; background: #09070F; color: #EFE7DC; overflow: hidden; }
