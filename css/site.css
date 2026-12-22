@@ -1117,8 +1117,9 @@ h2 { letter-spacing: -0.005em; }
 .hero__rot .q-pause { top: auto; bottom: 14px; }
 
 /* הבמה */
+.q-stage__text .btn { white-space: nowrap; }
 .q-stage { position: relative; background: #09070F; color: #EFE7DC; overflow: hidden; }
-.q-stage__img img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 30% 50%; }
+.q-stage__img img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 27% 50%; }
 .q-stage__text { padding: 1.4rem 0 3rem; text-align: center; }
 .q-stage h2 { font-family: "Frank Ruhl Libre", "Heebo", serif; font-weight: 900; color: #FFFBF4; font-size: clamp(3rem, 6.4vw, 5.6rem); line-height: 1; margin: .5rem 0 1rem; }
 .q-stage__text p { font-size: 1.25rem; color: #EFE7DC; margin: 0 0 1.6rem; }
@@ -1127,6 +1128,6 @@ h2 { letter-spacing: -0.005em; }
 @media (min-width: 900px) {
   .q-stage__img { position: absolute; inset: 0; }
   .q-stage__img img { height: 100%; aspect-ratio: auto; object-position: 0 0; }
-  .q-stage__in { position: relative; min-height: min(50vw, 860px); display: flex; align-items: center; justify-content: flex-start; }
+  .q-stage__in { position: relative; min-height: 48vw; display: flex; align-items: center; justify-content: flex-start; }
   .q-stage__text { width: 34%; padding: 0; text-align: right; }
 }

@@ -135,6 +135,30 @@
       const data = new FormData(form);
       const next = data.get("_next") || "/thanks/";
       if (data.get("_honey")) { location.href = next; return; }
+      const lines = [data.get("_subject")];
+      Object.keys(LABELS).forEach((k) => { const v = (data.get(k) || "").trim(); if (v) lines.push(LABELS[k] + ": " + v); });
+      const wa = "https://wa.me/972506034414?text=" + encodeURIComponent(lines.join("\n"));
+      const showBox = (title, text) => {
+        let box = form.querySelector(".form-wa");
+        if (!box) {
+          box = document.createElement("div");
+          box.className = "form-wa";
+          box.setAttribute("role", "alert");
+          box.innerHTML = "<p><strong></strong></p><p></p><a class='btn btn--primary btn--block' target='_blank' rel='noopener'>שליחה לדיאנה בווטסאפ</a>";
+          btn.after(box);
+        }
+        box.querySelector("strong").textContent = title;
+        box.querySelectorAll("p")[1].textContent = text;
+        box.querySelector("a").href = wa;
+        btn.hidden = true;
+        box.scrollIntoView({ block: "center" });
+      };
+      /* סדרת רעננה: ההרשמה נשלחת ישר לווטסאפ של דיאנה, באותה לחיצה */
+      if (form.getAttribute("name") === "raanana") {
+        showBox("נשאר רק צעד אחד", "בווטסאפ שנפתח לחצי על שליחה. ההרשמה תגיע לדיאנה, והיא תחזיר לך את הכתובת. לא נפתח? לחצי כאן:");
+        window.open(wa, "_blank", "noopener");
+        return;
+      }
       const label = btn.textContent;
       btn.disabled = true;
       btn.textContent = "רק רגע...";
@@ -144,21 +168,9 @@
         .then((r) => r.json())
         .then((j) => { if (String(j.success) !== "true") throw new Error("not accepted"); location.href = new URL(next, location.href).pathname; })
         .catch(() => {
-          const lines = [data.get("_subject")];
-          Object.keys(LABELS).forEach((k) => { const v = (data.get(k) || "").trim(); if (v) lines.push(LABELS[k] + ": " + v); });
-          let box = form.querySelector(".form-wa");
-          if (!box) {
-            box = document.createElement("div");
-            box.className = "form-wa";
-            box.setAttribute("role", "alert");
-            box.innerHTML = "<p><strong>נשאר רק צעד אחד</strong></p><p>הפרטים שלך מוכנים. לחצי כאן, ובווטסאפ שייפתח לחצי על שליחה. כך הם יגיעו ישירות לדיאנה.</p><a class='btn btn--primary btn--block' target='_blank' rel='noopener'>שליחה לדיאנה בווטסאפ</a>";
-            btn.after(box);
-          }
-          box.querySelector("a").href = "https://wa.me/972506034414?text=" + encodeURIComponent(lines.join("\n"));
           btn.disabled = false;
           btn.textContent = label;
-          btn.hidden = true;
-          box.scrollIntoView({ block: "center" });
+          showBox("נשאר רק צעד אחד", "הפרטים שלך מוכנים. לחצי כאן, ובווטסאפ שייפתח לחצי על שליחה. כך הם יגיעו ישירות לדיאנה.");
         })
         .finally(() => clearTimeout(timer));
     });
