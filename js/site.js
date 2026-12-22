@@ -243,4 +243,12 @@
       document.body.classList.add("has-back-bar");
     }
   } catch (e) { /* אחסון חסום: פשוט בלי הסרגל */ }
+
+  /* הגעה עם עוגן מעמוד אחר (למשל חזרה להרשמה): ישר למקום, בלי גלילה איטית */
+  if (location.hash.length > 1) {
+    window.addEventListener("load", () => {
+      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el) el.scrollIntoView({ behavior: "instant" });
+    });
+  }
 })();
