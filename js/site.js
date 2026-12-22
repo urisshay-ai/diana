@@ -155,8 +155,20 @@
       };
       /* סדרת רעננה: ההרשמה נשלחת ישר לווטסאפ של דיאנה, באותה לחיצה */
       if (form.getAttribute("name") === "raanana") {
-        showBox("נשאר רק צעד אחד", "בווטסאפ שנפתח לחצי על שליחה. ההרשמה תגיע לדיאנה, והיא תחזיר לך את הכתובת. לא נפתח? לחצי כאן:");
-        window.open(wa, "_blank", "noopener");
+        const viaWhatsapp = () => showBox("ההרשמה עוד לא נשלחה", "לחצי כאן, ובווטסאפ שנפתח לחצי על שליחה. רק אז היא תגיע לדיאנה, והיא תחזיר לך את הכתובת.");
+        if (!form.dataset.endpoint) {
+          viaWhatsapp();
+          if (/Android|iPhone|iPad/i.test(navigator.userAgent)) window.open(wa, "_blank", "noopener"); // במחשב לא קופצים לווטסאפ Web
+          return;
+        }
+        const was = btn.textContent, stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
+        btn.disabled = true;
+        btn.textContent = "רק רגע...";
+        fetch(form.dataset.endpoint, { method: "POST", body: new URLSearchParams(data), signal: stop.signal })
+          .then((r) => r.json())
+          .then((j) => { if (!j.ok) throw new Error("not accepted"); location.href = new URL(next, location.href).pathname; })
+          .catch(() => { btn.disabled = false; btn.textContent = was; viaWhatsapp(); })
+          .finally(() => clearTimeout(t));
         return;
       }
       const label = btn.textContent;

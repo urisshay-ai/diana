@@ -1119,7 +1119,7 @@ h2 { letter-spacing: -0.005em; }
 /* הבמה */
 .q-stage__text .btn { white-space: nowrap; }
 .q-stage { position: relative; background: #09070F; color: #EFE7DC; overflow: hidden; }
-.q-stage__img img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 27% 50%; }
+.q-stage__img img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; }
 .q-stage__text { padding: 1.4rem 0 3rem; text-align: center; }
 .q-stage h2 { font-family: "Frank Ruhl Libre", "Heebo", serif; font-weight: 900; color: #FFFBF4; font-size: clamp(3rem, 6.4vw, 5.6rem); line-height: 1; margin: .5rem 0 1rem; }
 .q-stage__text p { font-size: 1.25rem; color: #EFE7DC; margin: 0 0 1.6rem; }
