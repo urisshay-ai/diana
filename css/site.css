@@ -1109,3 +1109,9 @@ h2 { letter-spacing: -0.005em; }
 .q-pause::before { content: ""; display: block; width: 12px; height: 14px; margin: auto; box-sizing: border-box; border-inline: 4px solid #FFFBF4; }
 .q-pause.is-paused::before { width: 0; height: 0; border: 8px solid transparent; border-left: 13px solid #FFFBF4; border-right: 0; transform: translateX(2px); }
 .q-pause[hidden] { display: none; }
+.hero__rot { position: relative; display: grid; }
+.hero__rot > img { grid-area: 1 / 1; transition: opacity 1.4s ease; }
+.hero__rot > img + img { opacity: 0; }
+.hero__rot:has(img + img.is-on) > img:first-child { opacity: 0; }
+.hero__rot > img + img.is-on { opacity: 1; }
+.hero__rot .q-pause { top: auto; bottom: 14px; }

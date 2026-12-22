@@ -178,7 +178,7 @@
     const start = () => {
       imgs.forEach((im) => { im.loading = "eager"; });
       btn.hidden = false;
-      setInterval(() => {
+      const step = () => {
         if (paused || document.hidden) return;
         const n = (i + 1) % imgs.length;
         // מחליפים רק אחרי שהתמונה הבאה מפוענחת, כדי שלא יהיה הבהוב שחור
@@ -188,7 +188,8 @@
           imgs[n].classList.add("is-on");
           i = n;
         }).catch(() => {});
-      }, 4500);
+      };
+      setTimeout(() => { step(); setInterval(step, 3800); }, 2200);
     };
     btn.addEventListener("click", () => {
       paused = !paused;
