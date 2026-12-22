@@ -1089,3 +1089,12 @@ h2 { letter-spacing: -0.005em; }
 .ln-dark .brand__he { color: #FFFBF4; }
 #q-faq { margin-bottom: 1.4rem; }
 .q-facts { max-width: 520px; }
+.q-more { margin-top: 0.7rem; }
+.q-more summary { display: inline-block; list-style: none; cursor: pointer; padding: 0.6rem 0; font-size: 1.12rem; font-weight: 600; color: var(--gold-text); text-decoration: underline; text-underline-offset: 5px; }
+.q-more summary::-webkit-details-marker { display: none; }
+.q-more__c, .q-more[open] .q-more__o { display: none; } .q-more[open] .q-more__c { display: inline; }
+.q-more__t { max-width: 38em; padding: 0.6rem 0 0.8rem; }
+.q-prog .q-more__t p { margin: 0 0 1rem; line-height: 1.7; }
+.q-more__t ul { margin: 0 0 1rem; }
+.q-more__t li { display: list-item; list-style: disc; border: 0; padding: 0; margin: 0 1.3rem 0.5rem 0; font-size: 1.12rem; line-height: 1.6; }
+.q-prog .q-more__t .q-more__src { font-size: 1rem; color: var(--muted); }
