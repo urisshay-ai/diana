@@ -1098,3 +1098,6 @@ h2 { letter-spacing: -0.005em; }
 .q-more__t ul { margin: 0 0 1rem; }
 .q-more__t li { display: list-item; list-style: disc; border: 0; padding: 0; margin: 0 1.3rem 0.5rem 0; font-size: 1.12rem; line-height: 1.6; }
 .q-prog .q-more__t .q-more__src { font-size: 1rem; color: var(--muted); }
+[type="submit"][hidden] { display: none; }
+.form-wa { border: 2px solid var(--gold-text); border-radius: 14px; padding: 1.1rem; text-align: center; }
+.form-wa p { margin: 0 0 0.7rem; font-size: 1.1rem; }

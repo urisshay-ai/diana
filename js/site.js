@@ -124,4 +124,48 @@
     if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, done); else done();
   }));
   $$("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+
+  /* טפסים: שליחה ברקע. אם שירות הטפסים לא עונה, הפרטים עוברים לדיאנה בווטסאפ, ואף פנייה לא נתקעת */
+  const LABELS = { name: "שם", phone: "טלפון", email: "אימייל", city: "עיר", interest: "נושא", question: "השאלה שלי", message: "הודעה" };
+  $$("form[action^='https://formsubmit.co/']").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("[type='submit']");
+      if (btn.disabled) return;
+      const data = new FormData(form);
+      const next = data.get("_next") || "/thanks/";
+      if (data.get("_honey")) { location.href = next; return; }
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "רק רגע...";
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 6000);
+      fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body: data, headers: { Accept: "application/json" }, signal: ctl.signal })
+        .then((r) => r.json())
+        .then((j) => { if (String(j.success) !== "true") throw new Error("not accepted"); location.href = new URL(next, location.href).pathname; })
+        .catch(() => {
+          const lines = [data.get("_subject")];
+          Object.keys(LABELS).forEach((k) => { const v = (data.get(k) || "").trim(); if (v) lines.push(LABELS[k] + ": " + v); });
+          let box = form.querySelector(".form-wa");
+          if (!box) {
+            box = document.createElement("div");
+            box.className = "form-wa";
+            box.setAttribute("role", "alert");
+            box.innerHTML = "<p><strong>נשאר רק צעד אחד</strong></p><p>הפרטים שלך מוכנים. לחצי כאן, ובווטסאפ שייפתח לחצי על שליחה. כך הם יגיעו ישירות לדיאנה.</p><a class='btn btn--primary btn--block' target='_blank' rel='noopener'>שליחה לדיאנה בווטסאפ</a>";
+            btn.after(box);
+          }
+          box.querySelector("a").href = "https://wa.me/972506034414?text=" + encodeURIComponent(lines.join("\n"));
+          btn.disabled = false;
+          btn.textContent = label;
+          btn.hidden = true;
+          box.scrollIntoView({ block: "center" });
+        })
+        .finally(() => clearTimeout(timer));
+    });
+    /* שינוי בפרטים אחרי הכישלון: חוזרים לכפתור הרגיל כדי שההודעה תתעדכן */
+    form.addEventListener("input", () => {
+      const box = form.querySelector(".form-wa");
+      if (box) { box.remove(); form.querySelector("[type='submit']").hidden = false; }
+    });
+  });
 })();
