@@ -168,4 +168,33 @@
       if (box) { box.remove(); form.querySelector("[type='submit']").hidden = false; }
     });
   });
+
+  /* תמונות פתיחה מתחלפות. לא רץ למי שביקשה פחות תנועה, ויש כפתור עצירה */
+  $$("[data-rotate]").forEach((box) => {
+    const imgs = $$("img", box), btn = box.querySelector(".q-pause");
+    if (imgs.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    imgs[0].classList.add("is-on");
+    let i = 0, paused = false;
+    const start = () => {
+      imgs.forEach((im) => { im.loading = "eager"; });
+      btn.hidden = false;
+      setInterval(() => {
+        if (paused || document.hidden) return;
+        const n = (i + 1) % imgs.length;
+        // מחליפים רק אחרי שהתמונה הבאה מפוענחת, כדי שלא יהיה הבהוב שחור
+        imgs[n].decode().then(() => {
+          if (paused) return;
+          imgs[i].classList.remove("is-on");
+          imgs[n].classList.add("is-on");
+          i = n;
+        }).catch(() => {});
+      }, 4500);
+    };
+    btn.addEventListener("click", () => {
+      paused = !paused;
+      btn.classList.toggle("is-paused", paused);
+      btn.setAttribute("aria-label", paused ? "המשך התחלפות התמונות" : "עצירת התחלפות התמונות");
+    });
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+  });
 })();

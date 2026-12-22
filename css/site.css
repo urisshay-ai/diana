@@ -1101,3 +1101,11 @@ h2 { letter-spacing: -0.005em; }
 [type="submit"][hidden] { display: none; }
 .form-wa { border: 2px solid var(--gold-text); border-radius: 14px; padding: 1.1rem; text-align: center; }
 .form-wa p { margin: 0 0 0.7rem; font-size: 1.1rem; }
+.q-hero__photo img { transition: opacity 1.4s ease; }
+.q-hero__photo img + img { position: absolute; inset: 0; opacity: 0; }
+.q-hero__photo:has(img + img.is-on) img:first-child { opacity: 0; }
+.q-hero__photo img + img.is-on { opacity: 1; }
+.q-pause { position: absolute; z-index: 2; top: 12px; left: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(7,6,15,.45); cursor: pointer; }
+.q-pause::before { content: ""; display: block; width: 12px; height: 14px; margin: auto; box-sizing: border-box; border-inline: 4px solid #FFFBF4; }
+.q-pause.is-paused::before { width: 0; height: 0; border: 8px solid transparent; border-left: 13px solid #FFFBF4; border-right: 0; transform: translateX(2px); }
+.q-pause[hidden] { display: none; }
